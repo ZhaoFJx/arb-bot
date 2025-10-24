@@ -76,12 +76,7 @@ def main():
             print(f'=== No Diff at {pagename} ===')
 
 if __name__ == '__main__':
-    while True:
-        try:
-            main()
-        except Exception as e:
-            print(f"Error: {e}")
-        wait_seconds = 300
-        for i in range(wait_seconds, 0, -10):
-            print(f'--- {i} ---')
-            time.sleep(10)
+    try:
+        main()
+    except Exception as e:
+        print(f"Error: {e}")
