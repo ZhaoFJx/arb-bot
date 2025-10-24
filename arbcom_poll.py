@@ -30,7 +30,7 @@ def update_template(text, support_count, oppose_count, new_neutral):
 def process_vote_block(block):
     support_count = count_votes_between_sections(block, "'''支持'''", "'''反對'''")
     oppose_count = count_votes_between_sections(block, "'''反對'''", "'''中立'''") # 每日繁简遗留问题
-    neutral_count = count_votes_between_sections(block, "'''中立'''", "<hr />")
+    neutral_count = count_votes_between_sections(block, "'''中立'''", "<!-- 投票区结束 -->")
     new_block = update_template(block, support_count, oppose_count, neutral_count)
     return new_block
 
